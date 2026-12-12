@@ -1,0 +1,32 @@
+﻿# Segredos locais
+.env
+**/.env
+!**/.env.example
+
+# Backend (Spring Boot)
+backend/target/
+backend/data/
+backend/arquivos/
+backend/.idea/
+backend/*.iml
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Frontend (Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
+
+# Sistema
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+
+# Artefatos locais de design/temp
+*.pdf
+*.png
+Login.svg
+*popup da tela de gest*.svg
+*Tela de gest*.svg
+_tmp_*
