@@ -36,8 +36,8 @@ export function FuncionariosTable({ onNovoFuncionario }: Props) {
     if (usuario.perfil === 'ADMIN') return
     const ok = window.confirm(
       usuario.ativo
-        ? Remover acesso de ? O usuário ficará inativo.
-        : Reativar acesso de ?,
+        ? `Remover acesso de ${usuario.nome}? O usu?rio ficar? inativo.`
+        : `Reativar acesso de ${usuario.nome}?`,
     )
     if (!ok) return
     setAcaoId(usuario.id)
@@ -53,7 +53,7 @@ export function FuncionariosTable({ onNovoFuncionario }: Props) {
           iconBg="bg-icon-violet"
           iconColor="text-primary"
           value={formatNumber(total)}
-          detail={${formatNumber(ativos)} }
+          detail={`${formatNumber(ativos)} ${ativos === 1 ? 'ativo' : 'ativos'}`}
           isLoading={isLoading}
         />
         <MetricCard
@@ -62,7 +62,7 @@ export function FuncionariosTable({ onNovoFuncionario }: Props) {
           iconBg="bg-icon-lilac"
           iconColor="text-primary"
           value={formatNumber(ativos)}
-          detail={${formatNumber(total - ativos)} inativo(s)}
+          detail={`${formatNumber(total - ativos)} inativo(s)`}
           isLoading={isLoading}
         />
         <MetricCard
