@@ -10,13 +10,13 @@ RUN npm ci
 COPY . .
 
 # VITE_API_URL pode ser passado como build arg pelo Railway.
+# Se vazio/n?o informado, o build usa os valores de .env.production.
 ARG VITE_API_URL
-ARG VITE_USE_MOCKS=false
+ARG VITE_USE_MOCKS
 
-ENV VITE_API_URL=$VITE_API_URL
-ENV VITE_USE_MOCKS=$VITE_USE_MOCKS
-
-RUN npm run build
+RUN if [ -n "$VITE_API_URL" ]; then export VITE_API_URL="$VITE_API_URL"; fi; \
+    if [ -n "$VITE_USE_MOCKS" ]; then export VITE_USE_MOCKS="$VITE_USE_MOCKS"; fi; \
+    npm run build
 
 # --- Runtime -----------------------------------------------------------
 FROM nginx:1.27-alpine
